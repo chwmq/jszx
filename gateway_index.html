@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html data-page-node-id="Q1THyHsC6AepDg60WSKjpK" lang="zh-CN">
+<head data-page-node-id="y8RGDdjuTUw3Vz1NmbMHLN">
+<script data-page-node-id="HS0YWqcr2o0XZT7V3NDNf8" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="7jaKjkns5JqT3XjcQ1AZNR" charset="UTF-8">
+<meta data-page-node-id="Br6wSOplNDxRyWQyIhSEEO" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" name="viewport">
+<title data-page-node-id="BA9Z0iZjxJ1AzF5fSRSh2s" data-pnid-children="O8aESwDgMhbiSOs3fZGVIK">小金钟万能墙 · 线路分流</title>
+<style data-page-node-id="vLMy5RsOIPXOZdGMmMWk3s" data-pnid-children="OeqKvD5hxCakxx7HU7rcsv">
+  :root { --green: #07c160; --dark: #111; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #0b3d2e 0%, #0a1f18 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #eef7f1;
+    padding: 20px;
+  }
+  .box {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    padding: 34px 26px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+  }
+  h1 { font-size: 22px; letter-spacing: 1px; margin-bottom: 6px; }
+  .sub { font-size: 13px; color: #9cc7b2; margin-bottom: 26px; }
+  .spinner {
+    width: 34px; height: 34px;
+    margin: 0 auto 18px;
+    border: 3px solid rgba(255,255,255,0.2);
+    border-top-color: var(--green);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #status { font-size: 15px; margin-bottom: 24px; }
+  #target { color: var(--green); font-weight: 600; word-break: break-all; }
+  .links { display: flex; flex-direction: column; gap: 10px; }
+  .links a {
+    display: block;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    color: #eef7f1;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.2s;
+  }
+  .links a:hover { background: rgba(7,193,96,0.25); }
+  .hint { margin-top: 20px; font-size: 12px; color: #7fa893; line-height: 1.7; }
+</style>
+</head>
+<body data-page-node-id="4lRsJeASTNw2iZQURD0eqd">
+  <div data-page-node-id="fgZQkoXUWtHi28hHqTmpwN" class="box">
+    <h1 data-page-node-id="3bKsIXUEwXiqGBBownMWZz"><!--pnid:aZZ0IHONo25ETVF7gJDcZI-->小金钟万能墙</h1>
+    <div data-page-node-id="jhu0LuEmRiCViSeUwYCNrL" class="sub"><!--pnid:embopeYNWF5xYTQDr7RkjM-->自动分流 · 正在为您分配线路</div>
+    <div data-page-node-id="k7jrTze4h9KFbsPCl2tALn" class="spinner"></div>
+    <div data-page-node-id="Ycqoydmbbb1VWvpfmWAVuP" id="status"><!--pnid:5tIICKmqXL1FMqN6TESTqb-->正在分配线路…</div>
+    <div data-page-node-id="O9cqTlzGo0FvUJuCvbmpM4" class="links">
+      <a data-page-node-id="TtVC7PPAfo1hhe3VxAFOyq" href="#" id="link1"><!--pnid:09OuIWpc04xWrzHrvp3G5A-->线路一</a>
+      <a data-page-node-id="ODA8ne5F1jmTgZt9ee1NdE" href="#" id="link2"><!--pnid:XJpQo4sIJGRNilPvGjxqQ7-->线路二</a>
+      <a data-page-node-id="oatsTQSdfGAedbnSxppYzZ" href="#" id="link3"><!--pnid:NRCNzIH886AImaSzRFhYwY-->线路三</a>
+    </div>
+    <div data-page-node-id="nUbXSpj8KPX4QUAZLyfda8" class="hint"><!--pnid:j2x32FgUIiLLytBTGnt4yz-->同一个人会固定走同一条线路（身份编号保持稳定）。<br data-page-node-id="pFe9XyYRPwAiDMMVOBgFDO"><!--pnid:O6iLjs0cChCAWmCj62rw2b-->若长时间未跳转，请点击上方线路手动进入。</div>
+  </div>
+
+<script data-page-node-id="BCg1zSQj4xSIpQJFN8VSEN" data-pnid-children="JRG1vEtek3Wer4s05gCRts">
+  // ============ 在这里配置 3 个服务器的域名（改成你的真实地址，末尾不带斜杠） ============
+  var NODE1 = 'https://jszx.infinityfree.io';   // 线路一
+  var NODE2 = 'https://jszx2.infinityfree.io';   // 线路二
+  var NODE3 = 'https://jszx3.infinityfree.io';   // 线路三
+  // ==================================================================================
+
+  var nodes = [NODE1, NODE2, NODE3];
+  var labels = ['线路一', '线路二', '线路三'];
+  var STORE_KEY = 'moments_assigned_line'; // localStorage：记住该用户被分配到哪条线路
+
+  // 填充手动线路链接
+  for (var i = 0; i < 3; i++) {
+    document.getElementById('link' + (i + 1)).href = nodes[i];
+  }
+
+  // 读取 localStorage 里已分配的线路（同一个人永远走同一条）
+  function getAssignedLine() {
+    try {
+      var v = parseInt(localStorage.getItem(STORE_KEY), 10);
+      if (!isNaN(v) && v >= 0 && v < nodes.length) return v;
+    } catch (e) {}
+    return -1;
+  }
+
+  // 支持 ?line=0/1/2 强制指定（方便管理员测试某条线路，不写入 localStorage）
+  function parseQueryLine() {
+    try {
+      var m = /[?&]line=(\d)/.exec(location.search);
+      if (m) {
+        var n = parseInt(m[1], 10);
+        if (n >= 0 && n < nodes.length) return n;
+      }
+    } catch (e) {}
+    return -1;
+  }
+
+  var idx = parseQueryLine();
+  if (idx === -1) {
+    idx = getAssignedLine();
+  }
+  if (idx === -1) {
+    // 第一次访问：随机平均分配一条线路并记住（整体均匀分摊到 3 台）
+    idx = Math.floor(Math.random() * nodes.length);
+    try { localStorage.setItem(STORE_KEY, String(idx)); } catch (e) {}
+  }
+
+  var target = nodes[idx];
+  var statusEl = document.getElementById('status');
+  var isPlaceholder = target.indexOf('example.com') !== -1;
+
+  if (isPlaceholder) {
+    document.querySelector('.spinner').style.display = 'none';
+    statusEl.innerHTML = '⚠️ 尚未配置域名，请编辑 <b>index.html</b> 顶部的 NODE1/NODE2/NODE3';
+  } else {
+    statusEl.innerHTML = '已为你分配 <b id="target"></b>，正在跳转…';
+    document.getElementById('target').textContent = labels[idx];
+    // 短暂展示后自动跳转（无历史记录）
+    setTimeout(function () {
+      location.replace(target);
+    }, 800);
+  }
+</script>
+</body>
+</html>
